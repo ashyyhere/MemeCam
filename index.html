@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meme Camera</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23141414'/><text x='50' y='72' font-size='64' fill='white' text-anchor='middle' font-family='Georgia,serif' font-weight='bold'>M</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="masthead">
+      <div class="over">VOL. LXIX &middot; NO. &infin; &middot; EST. MMXXVI</div>
+      <h1>Meme Camera</h1>
+      <div class="under">&ldquo;all the memes fit to frame&rdquo;</div>
+      <div class="rules">
+        <div class="rule-thick"></div>
+        <div class="rule-thin"></div>
+      </div>
+    </header>
+
+    <main>
+      <section id="cameraArea">
+        <figure>
+          <div id="videoWrap">
+            <div class="stage">
+              <video id="video" autoplay playsinline muted></video>
+              <canvas id="overlay"></canvas>
+            </div>
+            <div id="status">Opening the camera &amp; setting the press...</div>
+          </div>
+          <figcaption>Fig. 1 &mdash; The subject, performing gestures for the amusement of the editor.</figcaption>
+        </figure>
+        <div id="hint">
+          Try one of these: <b>👍</b> <b>✌️</b> <b>👌</b> <b>🖐️</b> <b>👋</b> <b>✊</b> <b>☝️</b> <b>🤘</b> <b>🤙</b> <b>🖕</b> <b>🔫</b>
+        </div>
+        <div id="fingerReadout">
+          <div class="finger-row" id="row-left">
+            <span class="frow">L</span>
+            <span class="finger" data-hand="left" data-finger="thumb">Thumb</span>
+            <span class="finger" data-hand="left" data-finger="index">Index</span>
+            <span class="finger" data-hand="left" data-finger="middle">Middle</span>
+            <span class="finger" data-hand="left" data-finger="ring">Ring</span>
+            <span class="finger" data-hand="left" data-finger="pinky">Pinky</span>
+          </div>
+          <div class="finger-row" id="row-right">
+            <span class="frow">R</span>
+            <span class="finger" data-hand="right" data-finger="thumb">Thumb</span>
+            <span class="finger" data-hand="right" data-finger="index">Index</span>
+            <span class="finger" data-hand="right" data-finger="middle">Middle</span>
+            <span class="finger" data-hand="right" data-finger="ring">Ring</span>
+            <span class="finger" data-hand="right" data-finger="pinky">Pinky</span>
+          </div>
+        </div>
+      </section>
+
+      <aside id="memePanel">
+        <div id="panelHeader">
+          <span class="ph-edge"></span>
+          PREVIEW !
+          <span class="ph-edge"></span>
+        </div>
+        <canvas id="memeCanvas"></canvas>
+        <div id="gestureLabel">Do a gesture</div>
+        <div id="diagnostics">
+          <span>model: <b id="d-model">loading</b></span>
+          <span>hands: <b id="d-hands">0</b></span>
+          <span>fps: <b id="d-fps">0</b></span>
+          <span>pose: <b id="d-raw">–</b></span>
+        </div>
+      </aside>
+    </main>
+
+    <footer>Printed by hand signals. Errors and omissions expected. &mdash; Made by ashyyy :p</footer>
+  </div>
+
+  <script src="memes.js"></script>
+  <script src="gestures.js"></script>
+  <script>
+    window.showAppError = function (msg) {
+      var s = document.getElementById("status");
+      if (s) s.textContent = msg;
+      var d = document.getElementById("d-model");
+      if (d) d.textContent = "error";
+    };
+    window.addEventListener("error", function (e) {
+      window.showAppError("JS error: " + (e.message || "unknown"));
+    });
+    window.addEventListener("unhandledrejection", function (e) {
+      var r = e.reason;
+      window.showAppError("Promise error: " + (r && r.message ? r.message : String(r)));
+    });
+    setTimeout(function () {
+      if (!window.__MEMECAM_READY__) {
+        var s = document.getElementById("status");
+        if (s && s.textContent === "Opening the camera & setting the press...") {
+          window.showAppError("ML bundle failed to load (network?). Open DevTools console for details.");
+        }
+      }
+    }, 15000);
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
